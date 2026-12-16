@@ -1,0 +1,17 @@
+{
+  "name": "fav-m",
+  "private": true,
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "scripts": {
+    "build": "npm run build --workspace client",
+    "start": "npm run start --workspace server",
+    "db:setup": "npm run db:setup --workspace server",
+    "db:migrate": "npm run db:migrate --workspace server"
+  }
+}

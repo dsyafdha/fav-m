@@ -1,0 +1,18 @@
+/* Ukuran dan posisi ikon. */
+
+.ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1em;
+  height: 1em;
+  line-height: 1;
+  vertical-align: -.125em;
+  flex-shrink: 0;
+}
+
+.ico svg {
+  display: block;
+  width: 1em;
+  height: 1em;
+}

@@ -1,0 +1,189 @@
+/* Gaya kartu identitas dan beranda. */
+
+.card-wrap {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+/* Pembungkus kartu */
+.card:has(> .card-wrap) {
+  padding: .75rem;
+}
+
+/* Kartu di beranda */
+.card.hero {
+  display: flex;
+  flex-direction: column;
+  gap: .9rem;
+}
+
+/* Nama pada sapaan */
+#greet-name {
+  font-weight: 400;
+}
+
+#greet-date {
+  margin-top: .25rem;
+}
+
+/* Samakan gaya tombol edit dan prioritas. */
+.card.hero > .link {
+  align-self: flex-start;
+}
+
+/* Kartu utama */
+.sid-card {
+  container-type: inline-size; /* Ukuran isi mengikuti lebar kartu. */
+  width: min(100%, 440px);
+  aspect-ratio: 85.6 / 54;
+  border: 2.5px solid var(--choco-900);
+  border-radius: 14px;
+  box-shadow: 4px 4px 0 var(--choco-900);
+  color: var(--choco-900);
+  font-family: 'Rubik', sans-serif;
+  overflow: hidden;
+}
+
+.sid-inner {
+  height: 100%;
+  display: grid;
+  grid-template-columns: 28cqw 1fr;
+  gap: 4cqw;
+  padding: 5cqw;
+}
+
+/* Foto dan barcode */
+.sid-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start; /* Letakkan barcode di bawah foto. */
+  gap: 2.5cqw;
+  min-width: 0;
+  min-height: 0;
+}
+
+.sid-photo {
+  flex-shrink: 0;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  position: relative;
+  border: 2px solid var(--choco-900);
+  background: linear-gradient(#ffffff, var(--blush-200));
+  overflow: hidden;
+}
+
+.sid-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Batang barcode */
+.sid-barcode {
+  flex-shrink: 0;
+  height: 7cqw;
+  color: var(--choco-900);
+}
+
+.sid-barcode svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Nama, mood, dan data */
+.sid-right {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.sid-title {
+  font-family: 'Silkscreen', monospace;
+  font-weight: 700;
+  font-size: clamp(12px, 7.2cqw, 40px); /* Sesuaikan ukuran teks dengan kartu. */
+  letter-spacing: -.05em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* Letak mood */
+.sid-mood {
+  min-width: 0;
+  margin-top: 3cqw;
+}
+
+.sid-mood small,
+.sid-grid small {
+  display: block;
+  font-size: clamp(7px, 2.5cqw, 11px);
+  font-weight: 700;
+  letter-spacing: .06em;
+  line-height: 1.2;
+  color: var(--choco-700);
+}
+
+.sid-mood strong {
+  display: block;
+  font-size: clamp(10px, 3.6cqw, 16px);
+  font-weight: 700;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Badge dan level */
+.sid-badge {
+  display: inline-block;
+  margin-top: 1.5cqw;
+  padding: .1cqw 2.2cqw;
+  border: 1.5px solid var(--choco-900);
+  border-radius: 999px;
+  background: #ffffff;
+  font-family: 'Rubik', sans-serif;
+  font-size: clamp(9px, 3.4cqw, 14px);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Garis di bawah mood */
+.sid-line {
+  border-bottom: 2px dashed var(--choco-900);
+  margin: 2.5cqw 0 4cqw;
+}
+
+/* Data identitas */
+.sid-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2cqw 3cqw;
+}
+
+.sid-grid > div {
+  min-width: 0;
+}
+
+.sid-grid strong {
+  display: block;
+  font-size: clamp(9px, 3.4cqw, 15px);
+  font-weight: 700;
+  line-height: 1.25;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Tata letak kartu di HP */
+@media (max-width: 480px) {
+  .container { padding: .5rem; }
+  .card:has(> .card-wrap) { padding: .5rem; }
+
+  .card.hero { gap: .6rem; }
+  #greet-date { margin-top: 0; }
+}

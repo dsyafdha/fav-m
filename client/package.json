@@ -1,0 +1,25 @@
+{
+  "name": "fav-m-client",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "cordova:prepare": "npm run build && vite build --outDir cordova/www && node scripts/prepare-cordova.cjs",
+    "cordova:sync": "npm run cordova:prepare && cd cordova && cordova prepare android",
+    "cordova:build": "npm run cordova:prepare && node scripts/build-cordova-android.cjs",
+    "cordova:platform:add": "npm run cordova:prepare && cd cordova && cordova platform add android@15.1.0"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-icons": "^5.7.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "cordova": "^13.0.0",
+    "vite": "^6.0.0"
+  }
+}

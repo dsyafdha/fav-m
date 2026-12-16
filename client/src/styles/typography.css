@@ -1,0 +1,82 @@
+/* Font aplikasi: Rubik, Bricolage, Playfair Display, dan Silkscreen. */
+
+/* Teks umum */
+body,
+button,
+input,
+select,
+textarea,
+.btn,
+.chip,
+.task,
+.task-check,
+.history-item,
+.micro-box,
+.disclaimer,
+.advice,
+.result p,
+.empty,
+.toast,
+.seg-btn,
+.mini,
+.link {
+  font-family: 'Rubik', sans-serif;
+}
+
+/* Judul dan navigasi */
+h1,
+h2,
+h3,
+.brand strong,
+.nav-item,
+.tab,
+.pill,
+.count,
+.card-head h2,
+.quad header h2 {
+  font-family: 'Bricolage Grotesque', sans-serif;
+}
+
+/* Sapaan beranda */
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-weight: 400;
+}
+
+#greet-name {
+  font-family: inherit;
+  font-style: inherit;
+  font-weight: inherit;
+}
+
+/* Label mood */
+.mood-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: .15rem .6rem;
+  border: 1.5px solid var(--choco-900);
+  border-radius: 999px;
+  font-family: 'Rubik', sans-serif;
+  font-size: .75rem;
+  font-weight: 700;
+  color: var(--choco-900);
+  white-space: nowrap;
+}
+
+.mood-chip-empty {
+  background: var(--white);
+  font-weight: 500;
+}
+
+/* Sesuaikan label mood dengan lebar kartu. */
+.sid-mood .mood-chip {
+  font-size: clamp(9px, 3.4cqw, 14px);
+  padding: .1cqw 2.2cqw;
+}
+
+/* Pemisah nama tugas dan tombol pindah */
+.move {
+  border-top: 1px solid rgba(67, 25, 25, .35);
+  padding-top: .5rem;
+}
