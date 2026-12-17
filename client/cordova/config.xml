@@ -6,6 +6,10 @@
   <access origin="*" />
   <allow-navigation href="http://*/*" />
   <allow-navigation href="https://*/*" />
+  <plugin name="cordova-plugin-device" spec="^3.0.0" />
+  <plugin name="cordova-plugin-local-notifications-continued" spec="^1.2.7">
+    <variable name="ANDROIDX_CORE_VERSION" value="1.12.0" />
+  </plugin>
   <platform name="android">
     <edit-config file="app/src/main/AndroidManifest.xml" mode="merge" target="/manifest/application">
       <application android:usesCleartextTraffic="true" />

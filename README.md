@@ -22,30 +22,39 @@ FAV-M membantu kamu mencatat mood, mengatur tugas, dan menjaga fokus. Ada analis
 
 ## Deployment ke Vercel
 
-Proyek ini memakai root workspace untuk build frontend dan API. Pilih root repository sebagai project root di Vercel.
+Proyek ini memakai root workspace untuk build frontend dan API. Push repository ke GitHub, lalu import repository itu di Vercel. Pastikan **Root Directory** adalah root repository, bukan `client/` atau `server/`.
 
-1. Buat database PostgreSQL di Neon dan salin pooled connection string.
-2. Tambahkan environment variables di Vercel:
-   - `DATABASE_URL`: connection string PostgreSQL dari Neon.
+1. Buat database PostgreSQL di Neon. Salin **pooled connection string** dan simpan dengan aman.
+2. Dari halaman project Vercel, buka **Settings → Environment Variables** dan tambahkan:
+   - `DATABASE_URL`: pooled connection string Neon.
    - `GROQ_API_KEY`: API key Groq.
    - `GROQ_MODEL` (opsional): model Groq; default `openai/gpt-oss-20b`.
-3. Siapkan tabel sebelum memakai aplikasi. Untuk database baru jalankan `npm run db:setup` dengan `DATABASE_URL` tersebut. Untuk memindahkan database SQLite lokal, ikuti bagian migrasi di bawah.
-4. Import repository ke Vercel dan deploy. Build command dan output directory sudah diatur di `vercel.json`.
+3. Siapkan tabel database sekali dari komputer lokal. Salin `server/.env.example` menjadi `server/.env` (PowerShell: `Copy-Item server/.env.example server/.env`), isi `DATABASE_URL` dan `GROQ_API_KEY`, lalu jalankan dari root repository:
+
+   ```bash
+   npm install
+   npm run db:setup
+   ```
+
+   Jika ingin mempertahankan data lokal, jalankan `npm run db:migrate` sebagai gantinya. Baca bagian migrasi sebelum menjalankannya.
+4. Di Vercel, gunakan build command `npm run build` dan output directory `client/dist` (keduanya sudah dicantumkan di `vercel.json`), lalu deploy. Setelah deployment, cek `https://URL-PROJECT/api/health`; hasilnya harus `{"ok":true}`.
+
+Jangan isi `VITE_API_BASE` di Vercel: situs web dan API memakai domain yang sama. Jangan masukkan connection string atau API key ke file frontend.
 
 ## Migrasi data lokal SQLite
 
 Migrasi menyalin akun, sesi, tugas, dan catatan mood ke PostgreSQL. File `server/data/favm.db` tidak diubah. Database tujuan harus kosong; migrasi berhenti jika tabel tujuan sudah berisi data.
 
-1. Isi `DATABASE_URL` pada `server/.env` dengan pooled connection string Neon. File `.env` tidak boleh di-commit.
-2. Pastikan database SQLite lokal ada di `server/data/favm.db`.
-3. Dari root project jalankan:
+1. Isi `DATABASE_URL` pada `server/.env` dengan pooled connection string database Neon yang masih kosong. File `.env` tidak boleh di-commit.
+2. Pastikan sumber data ada di `server/data/favm.db`. File SQLite asli tidak diubah oleh migrasi.
+3. Dari root repository jalankan:
 
    ```bash
    npm install
    npm run db:migrate
    ```
 
-Script menyiapkan tabel dan menyalin data dalam satu transaksi. Jika berhasil, deploy aplikasi ke Vercel. Jika database tujuan bukan database baru, jangan jalankan migrasi sebelum menentukan cara menggabungkan datanya.
+Script menyiapkan tabel dan menyalin data dalam satu transaksi. Jika berhasil, deploy aplikasi ke Vercel. Script berhenti jika tabel database tujuan sudah berisi data.
 
 ## Menjalankan aplikasi lokal
 
@@ -65,29 +74,35 @@ Vite meneruskan request `/api` ke Express di port 3000. Untuk menjalankan API sa
 
 FAV-M memakai Cordova untuk membuat APK. API harus sudah online di Vercel atau hosting lain yang bisa diakses HP.
 
-Siapkan Node.js **22.13 atau lebih baru**, JDK yang didukung Cordova Android, dan Android SDK. Build memakai Gradle Wrapper dari platform Cordova, jadi tidak perlu memasang Gradle global.
+Siapkan Node.js **22.13 atau lebih baru**, JDK 17 atau yang didukung Cordova Android, dan Android SDK. Build memakai Gradle Wrapper Cordova; Gradle global tidak diperlukan.
 
-1. Pastikan API sudah online.
-2. Jika platform Android belum ditambahkan, jalankan sekali dari folder `client/`:
+1. Pastikan API sudah ter-deploy di Vercel dan siapkan URL-nya, misalnya `https://fav-m.vercel.app`.
+2. Buat file `client/.env.cordova` dari contoh `client/.env.cordova.example`, lalu ganti `VITE_API_BASE` dengan URL Vercel. URL ini bukan rahasia; jangan taruh API key atau connection string di file ini.
+3. Pasang dependensi project dari root repository:
+
+   ```bash
+   npm install
+   ```
+
+4. Jika Android belum pernah ditambahkan, jalankan perintah ini sekali dari root. Perintah ini juga memasang dependensi Cordova:
 
    ```bash
    npm run cordova:platform:add
    ```
 
-3. Build APK dari folder `client/`:
+5. Untuk membuat atau memperbarui APK, jalankan:
 
    ```bash
    npm run cordova:build
    ```
 
-5. APK debug akan ada di `client/cordova/platforms/android/app/build/outputs/apk/debug/app-debug.apk`. Pindahkan file itu ke HP untuk dipasang.
-
-Saat pertama membuka APK, tekan **Atur alamat server** di halaman masuk dan masukkan URL deployment Vercel, misalnya `https://nama-aplikasi.vercel.app`.
+   Perintah ini memasang atau menyelaraskan dependensi Cordova. APK debug ada di `client/cordova/platforms/android/app/build/outputs/apk/debug/app-debug.apk`. Pindahkan file tersebut ke HP untuk dipasang. Alamat API Vercel sudah disertakan dari `client/.env.cordova`; menu **Atur alamat server** tetap tersedia untuk menggantinya.
 
 ## Catatan
 
 - Analisis AI hanya untuk refleksi, bukan diagnosis medis.
 - Jangan bagikan atau commit file `.env` atau connection string database.
+- `client/.env.cordova` hanya menyimpan URL publik Vercel untuk APK; API key dan database URL hanya boleh disimpan sebagai environment variables di Vercel atau `server/.env` lokal.
 - Folder database lokal `server/data/`, `node_modules/`, dan hasil build `client/dist/` tidak perlu dimasukkan ke repository.
 
 ## Struktur folder
@@ -96,6 +111,7 @@ Saat pertama membuka APK, tekan **Atur alamat server** di halaman masuk dan masu
 client/
   public/       aset dan file PWA
   src/          kode React, halaman, komponen, dan gaya
+  scripts/      persiapan aset dan build Android Cordova
   cordova/      project Cordova dan platform Android
 api/
   [...path].js  entry point Vercel Function

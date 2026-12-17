@@ -3,3 +3,5 @@ dist
 cordova/www
 cordova/platforms
 cordova/plugins
+.env*
+!.env.cordova.example

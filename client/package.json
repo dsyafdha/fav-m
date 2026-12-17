@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "cordova:prepare": "npm run build && vite build --outDir cordova/www && node scripts/prepare-cordova.cjs",
+    "cordova:prepare": "npm run build && vite build --mode cordova --base ./ --outDir cordova/www && node scripts/prepare-cordova.cjs",
     "cordova:sync": "npm run cordova:prepare && cd cordova && cordova prepare android",
     "cordova:build": "npm run cordova:prepare && node scripts/build-cordova-android.cjs",
     "cordova:platform:add": "npm run cordova:prepare && cd cordova && cordova platform add android@15.1.0"

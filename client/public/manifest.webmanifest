@@ -2,14 +2,14 @@
   "name": "FAV-M - Focus & Analysis Vibe Manager",
   "short_name": "FAV-M",
   "description": "Focus & Analysis Vibe Manager.",
-  "start_url": "/",
-  "scope": "/",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#fdf2f2",
   "theme_color": "#fdf2f2",
   "icons": [
     {
-      "src": "/assets/logo.png",
+      "src": "assets/logo.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"

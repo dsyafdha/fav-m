@@ -8,6 +8,8 @@ import DashboardPage from './pages/DashboardPage.jsx';
 import MatrixPage from './pages/MatrixPage.jsx';
 import ProfilePage from './pages/ProfilePage.jsx';
 
+const LOGO_SRC = `${import.meta.env.BASE_URL}assets/logo.png`;
+
 const NAV_ITEMS = [
   { id: 'dashboard', label: 'Beranda', icon: 'home' },
   { id: 'matrix', label: 'Prioritas', icon: 'tasks' },
@@ -41,7 +43,7 @@ function AppShell() {
     <div id="app-shell">
       <header className="topbar">
         <div className="brand">
-          <img src="/assets/logo.png" alt="Logo FAV-M" className="logo-img" />
+          <img src={LOGO_SRC} alt="Logo FAV-M" className="logo-img" />
           <div>
             <strong>FAV-M</strong>
             <small>Focus &amp; Analysis Vibe Manager</small>
@@ -78,7 +80,7 @@ export default function App() {
   if (booting) {
     content = (
       <div className="boot-screen" role="status" aria-label="Memuat aplikasi">
-        <img src="/assets/logo.png" alt="" className="logo-big" />
+        <img src={LOGO_SRC} alt="" className="logo-big" />
         <strong>FAV-M</strong>
         <span>Memuat mood &amp; fokusmu...</span>
       </div>

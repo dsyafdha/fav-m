@@ -9,9 +9,9 @@ import './styles/typography.css';
 import { AppProvider } from './context/AppContext.jsx';
 import App from './App.jsx';
 
-if ('serviceWorker' in navigator) {
+if ('serviceWorker' in navigator && !window.cordova) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/sw.js').catch(() => {});
+    navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`).catch(() => {});
   });
 }
 

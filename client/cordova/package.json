@@ -9,12 +9,14 @@
     "plugins": {
       "cordova-plugin-local-notifications-continued": {
         "ANDROIDX_CORE_VERSION": "1.12.0"
-      }
+      },
+      "cordova-plugin-device": {}
     }
   },
   "devDependencies": {
     "cordova-android": "^15.1.0",
     "cordova-plugin-device": "^3.0.0",
     "cordova-plugin-local-notifications-continued": "^1.2.7"
-  }
+  },
+  "dependencies": {}
 }

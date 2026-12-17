@@ -5,6 +5,8 @@ import { useApp } from '../context/AppContext.jsx';
 import Footer from './Footer.jsx';
 import Icon from './Icon.jsx';
 
+const LOGO_SRC = `${import.meta.env.BASE_URL}assets/logo.png`;
+
 export default function AuthScreen() {
   const { enterApp, showToast } = useApp();
   const [tab, setTab] = useState('login');
@@ -76,7 +78,7 @@ export default function AuthScreen() {
       <section className="auth-screen">
       <div className="card auth-card">
         <div className="auth-head">
-          <img src="/assets/logo.png" alt="Logo FAV-M" className="logo-big" />
+          <img src={LOGO_SRC} alt="Logo FAV-M" className="logo-big" />
           <h1 className="auth-brand-name">FAV-M</h1>
           <p className="auth-tagline">Focus &amp; Analysis Vibe Manager</p>
         </div>
