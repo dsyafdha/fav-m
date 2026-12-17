@@ -2,7 +2,7 @@
 <widget id="com.favm.app" version="2.0.0" xmlns="http://www.w3.org/ns/widgets" xmlns:android="http://schemas.android.com/apk/res/android">
   <name>FAV-M</name>
   <description>Focus &amp; Analysis Vibe Manager</description>
-  <content src="www/index.html" />
+  <content src="index.html" />
   <access origin="*" />
   <allow-navigation href="http://*/*" />
   <allow-navigation href="https://*/*" />
@@ -11,6 +11,14 @@
     <variable name="ANDROIDX_CORE_VERSION" value="1.12.0" />
   </plugin>
   <platform name="android">
+    <resource-file src="res/android/cdv_themes.xml" target="app/src/main/res/values/cdv_themes.xml" />
+    <resource-file src="../public/assets/logo.png" target="app/src/main/res/drawable-nodpi/favm_splash_logo.png" />
+    <icon src="res/android/ldpi.png" background="res/icon/android/ldpi-background.png" density="ldpi" foreground="res/icon/android/ldpi-foreground.png" />
+    <icon src="res/android/mdpi.png" background="res/icon/android/mdpi-background.png" density="mdpi" foreground="res/icon/android/mdpi-foreground.png" />
+    <icon src="res/android/hdpi.png" background="res/icon/android/hdpi-background.png" density="hdpi" foreground="res/icon/android/hdpi-foreground.png" />
+    <icon src="res/android/xhdpi.png" background="res/icon/android/xhdpi-background.png" density="xhdpi" foreground="res/icon/android/xhdpi-foreground.png" />
+    <icon src="res/android/xxhdpi.png" background="res/icon/android/xxhdpi-background.png" density="xxhdpi" foreground="res/icon/android/xxhdpi-foreground.png" />
+    <icon src="res/android/xxxhdpi.png" background="res/icon/android/xxxhdpi-background.png" density="xxxhdpi" foreground="res/icon/android/xxxhdpi-foreground.png" />
     <edit-config file="app/src/main/AndroidManifest.xml" mode="merge" target="/manifest/application">
       <application android:usesCleartextTraffic="true" />
     </edit-config>

@@ -1,6 +1,8 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 
+import '@fontsource/silkscreen/400.css';
+import '@fontsource/silkscreen/700.css';
 import './styles/style.css';
 import './styles/id-card.css';
 import './styles/icons.css';

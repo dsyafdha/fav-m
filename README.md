@@ -96,7 +96,7 @@ Siapkan Node.js **22.13 atau lebih baru**, JDK 17 atau yang didukung Cordova And
    npm run cordova:build
    ```
 
-   Perintah ini memasang atau menyelaraskan dependensi Cordova. APK debug ada di `client/cordova/platforms/android/app/build/outputs/apk/debug/app-debug.apk`. Pindahkan file tersebut ke HP untuk dipasang. APK otomatis memakai URL Vercel default; menu **Atur alamat server** tetap tersedia untuk menggantinya.
+   Perintah ini memasang atau menyelaraskan dependensi Cordova. APK debug bernama `FAV-M.apk` ada di `client/cordova/platforms/android/app/build/outputs/apk/debug/FAV-M.apk`. Pindahkan file tersebut ke HP untuk dipasang. APK otomatis memakai URL Vercel default dan ikon aplikasi menggunakan logo FAV-M.
 
 ## Catatan
 

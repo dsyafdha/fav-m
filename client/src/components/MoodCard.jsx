@@ -105,7 +105,12 @@ export default function MoodCard() {
       <div className="row-between">
         <small className="muted">Catatanmu cuma bisa kamu lihat.</small>
         <button className="btn btn-primary" disabled={analyzing} onClick={analyze}>
-          {analyzing ? `Menganalisis... ${seconds} dtk` : 'Lihat Analisis'}
+          {analyzing ? (
+            <>
+              <span className="loading-activity" aria-hidden="true"><span /><span /><span /></span>
+              Menganalisis... {seconds} dtk
+            </>
+          ) : 'Lihat Analisis'}
         </button>
       </div>
 

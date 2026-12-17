@@ -1,3 +1,4 @@
+const fs = require('fs');
 const path = require('path');
 const { spawnSync } = require('child_process');
 
@@ -24,3 +25,9 @@ if (process.platform === 'win32') {
 } else {
   run('./gradlew', ['assembleDebug'], androidDir);
 }
+
+const apkDir = path.join(androidDir, 'app', 'build', 'outputs', 'apk', 'debug');
+const apkPath = path.join(apkDir, 'app-debug.apk');
+const namedApkPath = path.join(apkDir, 'FAV-M.apk');
+fs.copyFileSync(apkPath, namedApkPath);
+console.log(`APK siap: ${namedApkPath}`);

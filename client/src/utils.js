@@ -1,8 +1,19 @@
 // Fungsi format tanggal dan waktu.
 
-// Ubah waktu UTC dari SQLite ke waktu lokal.
-export function formatDate(sqlDate) {
-  const date = new Date(sqlDate.replace(' ', 'T') + 'Z');
+// Format timestamp SQL atau ISO dari server ke waktu lokal perangkat.
+export function formatDate(value) {
+  const timestamp = value instanceof Date
+    ? value
+    : typeof value === 'string'
+      ? value.trim().replace(' ', 'T')
+      : '';
+  const hasTimezone = typeof timestamp === 'string' && /(?:Z|[+-]\d{2}:?\d{2})$/i.test(timestamp);
+  const date = timestamp instanceof Date
+    ? timestamp
+    : new Date(hasTimezone ? timestamp : `${timestamp}Z`);
+
+  if (Number.isNaN(date.getTime())) return 'Waktu tidak tersedia';
+
   return date.toLocaleString('id-ID', {
     day: 'numeric',
     month: 'short',

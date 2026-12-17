@@ -1,16 +1,11 @@
 // Mengatur komunikasi dengan server.
 
 const TOKEN_KEY = 'favm_token';
-const API_BASE_KEY = 'favm_api_base';
 const DEFAULT_CORDOVA_API_BASE = 'https://fav-m.vercel.app';
 
 function getApiBase() {
   const defaultBase = import.meta.env.MODE === 'cordova' ? DEFAULT_CORDOVA_API_BASE : '';
-  return (
-    localStorage.getItem(API_BASE_KEY) ||
-    import.meta.env.VITE_API_BASE ||
-    defaultBase
-  ).replace(/\/+$/, '');
+  return (import.meta.env.VITE_API_BASE || defaultBase).replace(/\/+$/, '');
 }
 
 // Pesan singkat untuk error server.
@@ -21,17 +16,6 @@ function friendlyStatusMessage(status) {
 }
 
 export const api = {
-  getApiBase,
-
-  setApiBase(value) {
-    const base = value.trim().replace(/\/+$/, '');
-    if (base) {
-      localStorage.setItem(API_BASE_KEY, base);
-    } else {
-      localStorage.removeItem(API_BASE_KEY);
-    }
-  },
-
   getToken() {
     return localStorage.getItem(TOKEN_KEY) || '';
   },

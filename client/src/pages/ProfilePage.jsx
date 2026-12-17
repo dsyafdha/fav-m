@@ -1,5 +1,5 @@
 // Halaman profil, kartu identitas, dan pengaturan akun.
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { api } from '../api.js';
 import { CARD_COLORS, DEFAULT_COLOR } from '../constants.js';
 import { useApp } from '../context/AppContext.jsx';
@@ -7,6 +7,7 @@ import Icon from '../components/Icon.jsx';
 import IdCard from '../components/IdCard.jsx';
 
 const MAX_PHOTO_BYTES = 1.5 * 1024 * 1024;
+const MAX_PHOTO_DIMENSION = 1280;
 
 export default function ProfilePage({ hidden }) {
   const { user, setUser, showToast, logout } = useApp();
@@ -19,9 +20,23 @@ export default function ProfilePage({ hidden }) {
   const [color, setColor] = useState(user.cardColor || DEFAULT_COLOR);
   const [photo, setPhoto] = useState(user.photo || '');
   const [saving, setSaving] = useState(false);
+  const [loadingPhoto, setLoadingPhoto] = useState(false);
+  const [saveError, setSaveError] = useState('');
+  const photoInput = useRef(null);
   const [reminderEnabled, setReminderEnabled] = useState(
     () => localStorage.getItem('favm_reminder') === 'enabled'
   );
+
+  useEffect(() => {
+    setForm({
+      name: user.name || '',
+      birthday: user.birthday || '',
+      school: user.school || '',
+      yearLevel: user.yearLevel || ''
+    });
+    setColor(user.cardColor || DEFAULT_COLOR);
+    setPhoto(user.photo || '');
+  }, [user]);
 
   async function enableReminder() {
     try {
@@ -86,24 +101,75 @@ export default function ProfilePage({ hidden }) {
     }
   }
 
-  function handlePhoto(e) {
-    const file = e.target.files[0];
+  async function handlePhoto(e) {
+    const input = e.currentTarget;
+    const file = input.files?.[0];
     if (!file) return;
 
-    if (file.size > MAX_PHOTO_BYTES) {
-      showToast('Ukuran foto maksimal 1,5 MB. Pilih foto yang lebih kecil.');
-      e.target.value = '';
+    if (file.type && !file.type.startsWith('image/')) {
+      showToast('Pilih file gambar untuk foto profil.');
+      input.value = '';
       return;
     }
 
-    const reader = new FileReader();
-    reader.onload = () => setPhoto(reader.result);
-    reader.readAsDataURL(file);
+    setLoadingPhoto(true);
+    try {
+      const objectUrl = URL.createObjectURL(file);
+      try {
+        const image = await new Promise((resolve, reject) => {
+          const element = new Image();
+          element.onload = () => resolve(element);
+          element.onerror = () => reject(new Error('Foto tidak bisa dibuka. Pilih gambar JPG atau PNG.'));
+          element.src = objectUrl;
+        });
+
+        let width = image.naturalWidth;
+        let height = image.naturalHeight;
+        const scale = Math.min(1, MAX_PHOTO_DIMENSION / Math.max(width, height));
+        width = Math.max(1, Math.round(width * scale));
+        height = Math.max(1, Math.round(height * scale));
+
+        const canvas = document.createElement('canvas');
+        const context = canvas.getContext('2d');
+        if (!context) throw new Error('Foto tidak bisa diproses di perangkat ini.');
+
+        let imageData = '';
+        for (let attempt = 0; attempt < 5; attempt += 1) {
+          canvas.width = width;
+          canvas.height = height;
+          context.fillStyle = '#ffffff';
+          context.fillRect(0, 0, width, height);
+          context.drawImage(image, 0, 0, width, height);
+          imageData = canvas.toDataURL('image/jpeg', 0.84 - attempt * 0.1);
+          const encoded = imageData.split(',')[1] || '';
+          const bytes = Math.floor(encoded.length * 3 / 4);
+          if (bytes <= MAX_PHOTO_BYTES) break;
+          width = Math.max(1, Math.round(width * 0.75));
+          height = Math.max(1, Math.round(height * 0.75));
+        }
+
+        const encoded = imageData.split(',')[1] || '';
+        if (Math.floor(encoded.length * 3 / 4) > MAX_PHOTO_BYTES) {
+          throw new Error('Foto terlalu besar untuk diproses. Pilih foto lain.');
+        }
+
+        setPhoto(imageData);
+        showToast('Preview foto diperbarui. Tekan Simpan untuk menyimpan profil.');
+      } finally {
+        URL.revokeObjectURL(objectUrl);
+      }
+    } catch (err) {
+      showToast(err.message);
+    } finally {
+      setLoadingPhoto(false);
+      input.value = '';
+    }
   }
 
   async function handleSave(e) {
     e.preventDefault();
     setSaving(true);
+    setSaveError('');
     try {
       const data = await api.request('PUT', '/api/profile', {
         name: form.name.trim(),
@@ -116,6 +182,7 @@ export default function ProfilePage({ hidden }) {
       setUser(data.user);
       showToast('Profil berhasil disimpan.');
     } catch (err) {
+      setSaveError(err.message);
       showToast(err.message);
     } finally {
       setSaving(false);
@@ -138,6 +205,7 @@ export default function ProfilePage({ hidden }) {
 
       <form className="card form-grid" onSubmit={handleSave}>
         <h2 className="full">Ubah Profil</h2>
+        {saveError && <p className="error-text full" role="alert">{saveError}</p>}
 
         <label>
           Nama di kartu (NAME)
@@ -202,12 +270,26 @@ export default function ProfilePage({ hidden }) {
         </div>
 
         <div className="full row-between">
-          <label className="btn file-btn">
-            <Icon name="photo" /> Ganti foto
-            <input type="file" accept="image/*" hidden onChange={handlePhoto} />
-          </label>
-          <button className="btn btn-primary" disabled={saving}>
-            {saving ? 'Menyimpan...' : 'Simpan'}
+          <div className="photo-picker">
+            <input
+              ref={photoInput}
+              className="photo-input"
+              type="file"
+              accept="image/*"
+              aria-label="Pilih foto profil"
+              onChange={handlePhoto}
+            />
+            <button
+              type="button"
+              className="btn file-btn"
+              disabled={loadingPhoto || saving}
+              onClick={() => photoInput.current?.click()}
+            >
+              {loadingPhoto ? <><span className="loading-activity" aria-hidden="true"><span /><span /><span /></span> Memuat foto...</> : <><Icon name="photo" /> Ganti foto</>}
+            </button>
+          </div>
+          <button type="submit" className="btn btn-primary" disabled={saving || loadingPhoto}>
+            {saving ? <><span className="loading-activity" aria-hidden="true"><span /><span /><span /></span> Menyimpan...</> : 'Simpan'}
           </button>
         </div>
       </form>

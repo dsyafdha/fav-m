@@ -12,35 +12,14 @@ export default function AuthScreen() {
   const [tab, setTab] = useState('login');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
-  const [showServerSettings, setShowServerSettings] = useState(false);
-  const [serverBase, setServerBase] = useState(api.getApiBase());
+  const [showLoginPassword, setShowLoginPassword] = useState(false);
+  const [showSignupPassword, setShowSignupPassword] = useState(false);
   const [loginForm, setLoginForm] = useState({ email: '', password: '' });
   const [signupForm, setSignupForm] = useState({ name: '', email: '', password: '' });
 
   function switchTab(next) {
     setTab(next);
     setError('');
-  }
-
-  function saveServerAddress(e) {
-    e.preventDefault();
-    const value = serverBase.trim().replace(/\/+$/, '');
-    if (value) {
-      try {
-        const parsed = new URL(value);
-        if (!['http:', 'https:'].includes(parsed.protocol) || parsed.pathname !== '/') {
-          throw new Error();
-        }
-      } catch {
-        setError('Masukkan alamat server yang valid, misalnya http://192.168.1.10:3000.');
-        return;
-      }
-    }
-
-    api.setApiBase(value);
-    setError('');
-    setShowServerSettings(false);
-    showToast(value ? 'Alamat server tersimpan.' : 'Alamat server dihapus.');
   }
 
   async function handleLogin(e) {
@@ -106,34 +85,6 @@ export default function AuthScreen() {
           </li>
         </ul>
 
-        <button
-          type="button"
-          className="btn btn-ghost btn-block"
-          onClick={() => setShowServerSettings((show) => !show)}
-        >
-          {showServerSettings ? 'Tutup pengaturan server' : 'Atur alamat server'}
-        </button>
-
-        {showServerSettings && (
-          <form className="auth-form server-settings" onSubmit={saveServerAddress}>
-            <label>
-              Alamat server API
-              <input
-                type="url"
-                inputMode="url"
-                placeholder="http://192.168.1.10:3000"
-                value={serverBase}
-                onChange={(e) => setServerBase(e.target.value)}
-              />
-            </label>
-            <small className="muted">
-              Kosongkan untuk memakai alamat yang sama dengan aplikasi. Untuk HP dan komputer di Wi-Fi yang sama,
-              masukkan IP komputer yang menjalankan server.
-            </small>
-            <button type="submit" className="btn btn-primary btn-block">Simpan alamat server</button>
-          </form>
-        )}
-
         <div className="tabs">
           <button className={`tab ${tab === 'login' ? 'active' : ''}`} onClick={() => switchTab('login')}>
             Masuk
@@ -160,18 +111,29 @@ export default function AuthScreen() {
             </label>
             <label>
               Kata sandi
-              <input
-                type="password"
-                placeholder="Masukkan kata sandi"
-                autoComplete="current-password"
-                enterKeyHint="go"
-                required
-                value={loginForm.password}
-                onChange={(e) => setLoginForm((f) => ({ ...f, password: e.target.value }))}
-              />
+              <span className="password-field">
+                <input
+                  type={showLoginPassword ? 'text' : 'password'}
+                  placeholder="Masukkan kata sandi"
+                  autoComplete="current-password"
+                  enterKeyHint="go"
+                  required
+                  value={loginForm.password}
+                  onChange={(e) => setLoginForm((f) => ({ ...f, password: e.target.value }))}
+                />
+                <button
+                  type="button"
+                  className="password-toggle"
+                  aria-label={showLoginPassword ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'}
+                  aria-pressed={showLoginPassword}
+                  onClick={() => setShowLoginPassword((visible) => !visible)}
+                >
+                  <Icon name={showLoginPassword ? 'eyeOff' : 'eye'} />
+                </button>
+              </span>
             </label>
             <button className="btn btn-primary btn-block" disabled={loading}>
-              {loading ? 'Memproses...' : 'Masuk'}
+              {loading ? <><span className="loading-activity" aria-hidden="true"><span /><span /><span /></span> Memproses...</> : 'Masuk'}
             </button>
           </form>
         ) : (
@@ -204,21 +166,41 @@ export default function AuthScreen() {
             </label>
             <label>
               Kata sandi (minimal 8 karakter)
-              <input
-                type="password"
-                placeholder="Minimal 8 karakter"
-                autoComplete="new-password"
-                enterKeyHint="go"
-                minLength={8}
-                required
-                value={signupForm.password}
-                onChange={(e) => setSignupForm((f) => ({ ...f, password: e.target.value }))}
-              />
+              <span className="password-field">
+                <input
+                  type={showSignupPassword ? 'text' : 'password'}
+                  placeholder="Minimal 8 karakter"
+                  autoComplete="new-password"
+                  enterKeyHint="go"
+                  minLength={8}
+                  required
+                  value={signupForm.password}
+                  onChange={(e) => setSignupForm((f) => ({ ...f, password: e.target.value }))}
+                />
+                <button
+                  type="button"
+                  className="password-toggle"
+                  aria-label={showSignupPassword ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'}
+                  aria-pressed={showSignupPassword}
+                  onClick={() => setShowSignupPassword((visible) => !visible)}
+                >
+                  <Icon name={showSignupPassword ? 'eyeOff' : 'eye'} />
+                </button>
+              </span>
             </label>
             <button className="btn btn-primary btn-block" disabled={loading}>
-              {loading ? 'Memproses...' : 'Buat akun'}
+              {loading ? <><span className="loading-activity" aria-hidden="true"><span /><span /><span /></span> Memproses...</> : 'Buat akun'}
             </button>
           </form>
+        )}
+
+        {tab === 'login' && (
+          <p className="auth-register-prompt">
+            Belum punya akun?{' '}
+            <button type="button" className="link" onClick={() => switchTab('signup')}>
+              Daftar dulu
+            </button>
+          </p>
         )}
 
         <p className="error-text" role="alert">

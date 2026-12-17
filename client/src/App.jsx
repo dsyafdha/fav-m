@@ -80,9 +80,17 @@ export default function App() {
   if (booting) {
     content = (
       <div className="boot-screen" role="status" aria-label="Memuat aplikasi">
-        <img src={LOGO_SRC} alt="" className="logo-big" />
+        <div className="boot-mark">
+          <img src={LOGO_SRC} alt="" className="logo-big" />
+          <span className="boot-orbit" aria-hidden="true" />
+        </div>
         <strong>FAV-M</strong>
         <span>Memuat mood &amp; fokusmu...</span>
+        <div className="loading-dots" aria-hidden="true">
+          <span />
+          <span />
+          <span />
+        </div>
       </div>
     );
   } else {

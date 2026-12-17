@@ -13,6 +13,7 @@
     "cordova:platform:add": "npm run cordova:prepare && cd cordova && cordova platform add android@15.1.0"
   },
   "dependencies": {
+    "@fontsource/silkscreen": "^5.3.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-icons": "^5.7.0"

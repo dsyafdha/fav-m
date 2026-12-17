@@ -81,13 +81,13 @@ export default function FocusTimerCard() {
 
       <div className="grid-3">
         <button className="btn btn-primary" onClick={start} disabled={running}>
-          {running ? 'Berjalan' : '▶ Mulai'}
+          <Icon name={running ? 'pause' : 'play'} /> {running ? 'Berjalan' : 'Mulai'}
         </button>
         <button className="btn" onClick={pause} disabled={!running}>
-          ⏸ Jeda
+          <Icon name="pause" /> Jeda
         </button>
         <button className="btn" onClick={() => selectMode(mode)}>
-          ↺ Ulang
+          <Icon name="reset" /> Ulang
         </button>
       </div>
     </div>
