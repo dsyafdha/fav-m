@@ -76,8 +76,8 @@ FAV-M memakai Cordova untuk membuat APK. API harus sudah online di Vercel atau h
 
 Siapkan Node.js **22.13 atau lebih baru**, JDK 17 atau yang didukung Cordova Android, dan Android SDK. Build memakai Gradle Wrapper Cordova; Gradle global tidak diperlukan.
 
-1. Pastikan API sudah ter-deploy di Vercel dan siapkan URL-nya, misalnya `https://fav-m.vercel.app`.
-2. Buat file `client/.env.cordova` dari contoh `client/.env.cordova.example`, lalu ganti `VITE_API_BASE` dengan URL Vercel. URL ini bukan rahasia; jangan taruh API key atau connection string di file ini.
+1. API default Cordova sudah disetel ke `https://fav-m.vercel.app` di kode aplikasi. Pastikan URL tersebut tetap aktif.
+2. Jika perlu memakai deployment berbeda, buat file `client/.env.cordova` dari `client/.env.cordova.example` dan ubah `VITE_API_BASE`. Ini URL publik, bukan tempat menyimpan API key atau connection string.
 3. Pasang dependensi project dari root repository:
 
    ```bash
@@ -96,13 +96,13 @@ Siapkan Node.js **22.13 atau lebih baru**, JDK 17 atau yang didukung Cordova And
    npm run cordova:build
    ```
 
-   Perintah ini memasang atau menyelaraskan dependensi Cordova. APK debug ada di `client/cordova/platforms/android/app/build/outputs/apk/debug/app-debug.apk`. Pindahkan file tersebut ke HP untuk dipasang. Alamat API Vercel sudah disertakan dari `client/.env.cordova`; menu **Atur alamat server** tetap tersedia untuk menggantinya.
+   Perintah ini memasang atau menyelaraskan dependensi Cordova. APK debug ada di `client/cordova/platforms/android/app/build/outputs/apk/debug/app-debug.apk`. Pindahkan file tersebut ke HP untuk dipasang. APK otomatis memakai URL Vercel default; menu **Atur alamat server** tetap tersedia untuk menggantinya.
 
 ## Catatan
 
 - Analisis AI hanya untuk refleksi, bukan diagnosis medis.
 - Jangan bagikan atau commit file `.env` atau connection string database.
-- `client/.env.cordova` hanya menyimpan URL publik Vercel untuk APK; API key dan database URL hanya boleh disimpan sebagai environment variables di Vercel atau `server/.env` lokal.
+- `client/.env.cordova` hanya untuk override URL publik Vercel; API key dan database URL hanya boleh disimpan sebagai environment variables di Vercel atau `server/.env` lokal.
 - Folder database lokal `server/data/`, `node_modules/`, dan hasil build `client/dist/` tidak perlu dimasukkan ke repository.
 
 ## Struktur folder

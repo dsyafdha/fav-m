@@ -4,6 +4,9 @@
   "functions": {
     "api/[...path].js": {
       "maxDuration": 60
+    },
+    "api/mood/analyze.js": {
+      "maxDuration": 60
     }
   }
 }

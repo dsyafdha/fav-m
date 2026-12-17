@@ -2,11 +2,15 @@
 
 const TOKEN_KEY = 'favm_token';
 const API_BASE_KEY = 'favm_api_base';
+const DEFAULT_CORDOVA_API_BASE = 'https://fav-m.vercel.app';
 
-// Kosong jika server dan aplikasi memakai alamat yang sama.
-// Isi VITE_API_BASE saat membuat APK.
 function getApiBase() {
-  return (localStorage.getItem(API_BASE_KEY) || import.meta.env.VITE_API_BASE || '').replace(/\/+$/, '');
+  const defaultBase = import.meta.env.MODE === 'cordova' ? DEFAULT_CORDOVA_API_BASE : '';
+  return (
+    localStorage.getItem(API_BASE_KEY) ||
+    import.meta.env.VITE_API_BASE ||
+    defaultBase
+  ).replace(/\/+$/, '');
 }
 
 // Pesan singkat untuk error server.
