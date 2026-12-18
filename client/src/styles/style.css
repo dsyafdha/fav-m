@@ -210,9 +210,8 @@ img { display: block; max-width: 100%; }
   flex-direction: column;
 }
 
-.auth-layout {
-  min-height: 100dvh;
-}
+.auth-layout { min-height: auto; }
+.auth-layout > .app-footer { margin-top: 0; }
 
 #app-shell > .container {
   width: 100%;
@@ -328,7 +327,7 @@ label {
 
 /* Halaman masuk */
 .auth-screen {
-  flex: 1;
+  flex: 0 0 auto;
   display: grid;
   place-items: center;
   padding: 1rem;
@@ -1317,13 +1316,7 @@ a:focus-visible {
 }
 
 @media (max-width: 599px) {
-  .auth-layout { min-height: auto; }
-  .auth-screen {
-    flex: 0 0 auto;
-    padding: .75rem .75rem .25rem;
-  }
   .auth-layout > .app-footer {
-    margin-top: 0;
     padding: .65rem 1rem calc(.65rem + env(safe-area-inset-bottom));
   }
 }
