@@ -15,6 +15,7 @@
   --radius: 18px;
   --shadow: 4px 4px 0 var(--choco-900);
   --shadow-sm: 2px 2px 0 var(--choco-900);
+  --outline: var(--choco-900);
 
   /* Warna kuadran makin kuat sesuai tingkat urgensi. */
   --urg-1: #ffc4bc;
@@ -26,22 +27,23 @@
 
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --choco-900: #f4e7df;
-  --choco-700: #d3b3aa;
-  --choco-500: #b89a92;
-  --blush-50: #2a2221;
-  --blush-100: #1c1717;
-  --blush-200: #382a29;
-  --blush-300: #563a38;
-  --blush-400: #d98280;
-  --blush-500: #eb9993;
-  --white: #302726;
-  --shadow: 3px 3px 0 #60413d;
-  --shadow-sm: 2px 2px 0 #60413d;
-  --urg-1: #68403e;
-  --urg-2: #573a39;
-  --urg-3: #493536;
-  --urg-4: #3a2d2e;
+  --choco-900: #d4c1b8;
+  --choco-700: #b7a098;
+  --choco-500: #98837d;
+  --blush-50: #2c2423;
+  --blush-100: #201a19;
+  --blush-200: #3a2f2d;
+  --blush-300: #4a3937;
+  --blush-400: #704b48;
+  --blush-500: #92625e;
+  --white: #332a29;
+  --shadow: 3px 3px 0 #4e3b37;
+  --shadow-sm: 2px 2px 0 #4e3b37;
+  --outline: #68534e;
+  --urg-1: #5a3b39;
+  --urg-2: #503a38;
+  --urg-3: #443635;
+  --urg-4: #362d2d;
 }
 
 /* Gaya dasar */
@@ -51,7 +53,7 @@ body {
   font-family: 'Rubik', sans-serif;
   color: var(--choco-900);
   background-color: var(--blush-100);
-  background-image: radial-gradient(color-mix(in srgb, var(--blush-300) 62%, transparent) 1px, transparent 1px);
+  background-image: radial-gradient(var(--blush-300) 1px, transparent 1px);
   background-size: 24px 24px;
   min-height: 100vh;
   padding-bottom: 90px; /* Ruang untuk navigasi bawah. */
@@ -584,7 +586,7 @@ label {
   justify-content: space-between;
   align-items: center;
   padding: .7rem max(1rem, calc((100vw - 1060px) / 2));
-  background: color-mix(in srgb, var(--blush-100) 92%, transparent);
+  background: var(--blush-100);
   backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--blush-300);
 }
@@ -642,10 +644,10 @@ a:focus-visible {
   justify-content: space-between;
   gap: .25rem;
   padding: .4rem;
-  background: color-mix(in srgb, var(--blush-50) 94%, transparent);
+  background: var(--blush-50);
   backdrop-filter: blur(8px);
   border-radius: 22px;
-  box-shadow: 0 10px 28px color-mix(in srgb, var(--choco-900) 14%, transparent);
+  box-shadow: 0 10px 28px rgba(67, 25, 25, .14);
   border: 1px solid var(--blush-300);
 }
 .nav-item {
@@ -1257,8 +1259,14 @@ a:focus-visible {
 :root[data-theme='dark'] body {
   background-image: radial-gradient(rgba(217, 130, 128, .12) 1px, transparent 1px);
 }
+:root[data-theme='dark'] *:not(.boot-orbit) {
+  border-color: var(--outline);
+}
 :root[data-theme='dark'] .nav {
   box-shadow: 0 10px 28px rgba(0, 0, 0, .35);
+}
+:root[data-theme='dark'] .swatch.selected {
+  box-shadow: 0 0 0 3px var(--white), 0 0 0 5px var(--outline);
 }
 :root[data-theme='dark'] .sid-photo {
   background: linear-gradient(var(--white), var(--blush-200));

@@ -1,8 +1,7 @@
 // Memilih ikon dari nama singkat.
-import { RiHomeHeartLine, RiCalendarScheduleFill } from 'react-icons/ri';
+import { RiHomeHeartLine, RiCalendarScheduleFill, RiMoonLine, RiSunLine } from 'react-icons/ri';
 import {
-  FaTasks, FaDice, FaLeaf, FaDiagnoses, FaImages, FaUser, FaPlay, FaPause, FaRedoAlt, FaEye, FaEyeSlash,
-  FaRegMoon, FaRegSun
+  FaTasks, FaDice, FaLeaf, FaDiagnoses, FaImages, FaUser, FaPlay, FaPause, FaRedoAlt, FaEye, FaEyeSlash
 } from 'react-icons/fa';
 import { FaRegAddressCard, FaFireFlameCurved, FaHandshakeSimple } from 'react-icons/fa6';
 import { BiHappyBeaming } from 'react-icons/bi';
@@ -39,8 +38,8 @@ const ICONS = {
   reset: FaRedoAlt,
   eye: FaEye,
   eyeOff: FaEyeSlash,
-  moon: FaRegMoon,
-  sun: FaRegSun
+  moon: RiMoonLine,
+  sun: RiSunLine
 };
 
 export default function Icon({ name }) {
