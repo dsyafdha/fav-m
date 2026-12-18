@@ -4,10 +4,11 @@ import { api } from '../api.js';
 import { useApp } from '../context/AppContext.jsx';
 import Footer from './Footer.jsx';
 import Icon from './Icon.jsx';
+import ThemeToggle from './ThemeToggle.jsx';
 
 const LOGO_SRC = `${import.meta.env.BASE_URL}assets/logo.png`;
 
-export default function AuthScreen() {
+export default function AuthScreen({ theme, setTheme }) {
   const { enterApp, showToast } = useApp();
   const [tab, setTab] = useState('login');
   const [error, setError] = useState('');
@@ -56,6 +57,9 @@ export default function AuthScreen() {
     <div className="auth-layout">
       <section className="auth-screen">
       <div className="card auth-card">
+        <div className="auth-card-tools">
+          <ThemeToggle theme={theme} onChange={setTheme} />
+        </div>
         <div className="auth-head">
           <img src={LOGO_SRC} alt="Logo FAV-M" className="logo-big" />
           <h1 className="auth-brand-name">FAV-M</h1>

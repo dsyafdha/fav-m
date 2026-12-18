@@ -4,6 +4,7 @@ import { useApp } from './context/AppContext.jsx';
 import AuthScreen from './components/AuthScreen.jsx';
 import Icon from './components/Icon.jsx';
 import Footer from './components/Footer.jsx';
+import ThemeToggle from './components/ThemeToggle.jsx';
 import DashboardPage from './pages/DashboardPage.jsx';
 import MatrixPage from './pages/MatrixPage.jsx';
 import ProfilePage from './pages/ProfilePage.jsx';
@@ -21,7 +22,7 @@ function getPageFromHash() {
   return NAV_ITEMS.some((item) => item.id === page) ? page : 'dashboard';
 }
 
-function AppShell() {
+function AppShell({ theme, setTheme }) {
   const [page, setPage] = useState(getPageFromHash);
 
   useEffect(() => {
@@ -49,6 +50,7 @@ function AppShell() {
             <small>Focus &amp; Analysis Vibe Manager</small>
           </div>
         </div>
+        <ThemeToggle theme={theme} onChange={setTheme} />
       </header>
 
       <nav className="nav">
@@ -75,6 +77,18 @@ function AppShell() {
 
 export default function App() {
   const { user, booting, isOnline, toasts } = useApp();
+  const [theme, setTheme] = useState(() => (
+    localStorage.getItem('favm_theme') === 'dark' ? 'dark' : 'light'
+  ));
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    localStorage.setItem('favm_theme', theme);
+    document.querySelector('meta[name="theme-color"]')?.setAttribute(
+      'content',
+      theme === 'dark' ? '#1c1717' : '#fdf2f2'
+    );
+  }, [theme]);
 
   let content = null;
   if (booting) {
@@ -94,7 +108,9 @@ export default function App() {
       </div>
     );
   } else {
-    content = user ? <AppShell /> : <AuthScreen />;
+    content = user
+      ? <AppShell theme={theme} setTheme={setTheme} />
+      : <AuthScreen theme={theme} setTheme={setTheme} />;
   }
 
   return (

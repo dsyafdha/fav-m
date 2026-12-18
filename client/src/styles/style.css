@@ -21,6 +21,27 @@
   --urg-2: rgba(255, 196, 188, .7);
   --urg-3: rgba(255, 196, 188, .45);
   --urg-4: rgba(255, 196, 188, .22);
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --choco-900: #f4e7df;
+  --choco-700: #d3b3aa;
+  --choco-500: #b89a92;
+  --blush-50: #2a2221;
+  --blush-100: #1c1717;
+  --blush-200: #382a29;
+  --blush-300: #563a38;
+  --blush-400: #d98280;
+  --blush-500: #eb9993;
+  --white: #302726;
+  --shadow: 3px 3px 0 #60413d;
+  --shadow-sm: 2px 2px 0 #60413d;
+  --urg-1: #68403e;
+  --urg-2: #573a39;
+  --urg-3: #493536;
+  --urg-4: #3a2d2e;
 }
 
 /* Gaya dasar */
@@ -30,7 +51,7 @@ body {
   font-family: 'Rubik', sans-serif;
   color: var(--choco-900);
   background-color: var(--blush-100);
-  background-image: radial-gradient(var(--blush-300) 1px, transparent 1px);
+  background-image: radial-gradient(color-mix(in srgb, var(--blush-300) 62%, transparent) 1px, transparent 1px);
   background-size: 24px 24px;
   min-height: 100vh;
   padding-bottom: 90px; /* Ruang untuk navigasi bawah. */
@@ -165,7 +186,7 @@ img { display: block; max-width: 100%; }
 /* Komponen dasar */
 .card {
   background: var(--blush-50);
-  border: 2px solid var(--choco-900);
+  border: 1.5px solid var(--choco-900);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
   padding: 1.1rem;
@@ -174,7 +195,7 @@ img { display: block; max-width: 100%; }
 .container {
   max-width: 1100px;
   margin: 0 auto;
-  padding: 1rem;
+  padding: 1.25rem;
   display: flex;
   flex-direction: column;
   gap: 1rem;
@@ -203,8 +224,8 @@ img { display: block; max-width: 100%; }
   padding: 1.25rem 1rem;
   text-align: center;
   color: var(--choco-700);
-  background: rgba(253, 242, 242, .96);
-  border-top: 2px solid var(--choco-900);
+  background: var(--blush-100);
+  border-top: 1px solid var(--blush-300);
 }
 .app-footer small {
   color: var(--choco-900);
@@ -563,9 +584,10 @@ label {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: .7rem 1rem;
-  background: var(--blush-100);
-  border-bottom: 2px solid var(--choco-900);
+  padding: .7rem max(1rem, calc((100vw - 1060px) / 2));
+  background: color-mix(in srgb, var(--blush-100) 92%, transparent);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--blush-300);
 }
 .brand { display: flex; align-items: center; gap: .6rem; }
 .brand strong {
@@ -578,6 +600,35 @@ label {
   width: 42px;
   height: 42px;
   object-fit: contain;
+}
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  min-height: 42px;
+  padding: .45rem .75rem;
+  border: 1.5px solid var(--choco-900);
+  border-radius: 999px;
+  background: var(--blush-50);
+  box-shadow: var(--shadow-sm);
+  font-size: .82rem;
+  font-weight: 700;
+  transition: transform .12s ease, background-color .18s ease, box-shadow .12s ease;
+}
+.theme-toggle:hover { background: var(--blush-200); }
+.theme-toggle:active { transform: translate(2px, 2px); box-shadow: none; }
+.theme-toggle .ico { font-size: 1rem; }
+.theme-toggle:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--blush-500);
+  outline-offset: 3px;
+}
+.auth-card-tools {
+  display: flex;
+  justify-content: flex-end;
+  margin: -.35rem -.35rem .25rem;
 }
 
 /* Navigasi bawah di HP */
@@ -592,10 +643,11 @@ label {
   justify-content: space-between;
   gap: .25rem;
   padding: .4rem;
-  background: rgba(255, 255, 255, .94);
+  background: color-mix(in srgb, var(--blush-50) 94%, transparent);
   backdrop-filter: blur(8px);
   border-radius: 22px;
-  box-shadow: 0 10px 28px rgba(67, 25, 25, .14);
+  box-shadow: 0 10px 28px color-mix(in srgb, var(--choco-900) 14%, transparent);
+  border: 1px solid var(--blush-300);
 }
 .nav-item {
   flex: 1;
@@ -1000,7 +1052,7 @@ label {
 /* Garis pemisah halaman masuk */
 .auth-divider {
   border: none;
-  border-top: 1px solid rgba(67, 25, 25, .2);
+  border-top: 1px solid var(--blush-300);
   margin: 1rem 0 0;
 }
 
@@ -1197,6 +1249,35 @@ label {
 /* Judul kuadran */
 .name-line { display: block; }
 .quad-title { display: flex; align-items: center; gap: .45rem; }
+
+/* Tema gelap tetap memakai aksen blush dan cokelat FAV-M. */
+:root[data-theme='dark'] body {
+  background-image: radial-gradient(rgba(217, 130, 128, .12) 1px, transparent 1px);
+}
+:root[data-theme='dark'] .nav {
+  box-shadow: 0 10px 28px rgba(0, 0, 0, .35);
+}
+:root[data-theme='dark'] .sid-photo {
+  background: linear-gradient(var(--white), var(--blush-200));
+}
+:root[data-theme='dark'] .sid-badge {
+  background: var(--white);
+}
+:root[data-theme='dark'] .error-text {
+  color: #ffaaa3;
+}
+:root[data-theme='dark'] input::placeholder,
+:root[data-theme='dark'] textarea::placeholder {
+  color: #b89a92;
+  opacity: 1;
+}
+
+@media (max-width: 599px) {
+  .theme-toggle { min-width: 42px; padding: .45rem .65rem; }
+  .topbar { gap: .5rem; }
+  .brand { min-width: 0; }
+  .brand small { display: none; }
+}
 
 /* Jarak kartu beranda */
 .card > :last-child { margin-bottom: 0; }
