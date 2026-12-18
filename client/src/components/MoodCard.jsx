@@ -118,7 +118,7 @@ export default function MoodCard() {
         <div className="result">
           <div className="row-between">
             <span
-              className="pill"
+              className="pill mood-result-chip"
               style={{ background: MOOD_CATEGORIES[result.moodLabel] || MOOD_CATEGORIES[DEFAULT_CATEGORY] }}
             >
               {result.moodLabel}

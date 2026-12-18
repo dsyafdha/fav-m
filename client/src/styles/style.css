@@ -1268,11 +1268,34 @@ a:focus-visible {
 :root[data-theme='dark'] .swatch.selected {
   box-shadow: 0 0 0 3px var(--white), 0 0 0 5px var(--outline);
 }
+:root[data-theme='dark'] .sid-card,
+:root[data-theme='dark'] .id-strip {
+  color: #431919;
+}
+:root[data-theme='dark'] .sid-mood small,
+:root[data-theme='dark'] .sid-grid small,
+:root[data-theme='dark'] .id-strip-meta {
+  color: #7a4848;
+}
+:root[data-theme='dark'] .sid-line {
+  border-color: rgba(67, 25, 25, .55);
+}
+:root[data-theme='dark'] .mood-chip,
+:root[data-theme='dark'] .mood-result-chip {
+  color: #431919;
+}
+:root[data-theme='dark'] .mood-chip-empty {
+  color: var(--choco-900);
+  background: var(--white);
+}
+:root[data-theme='dark'] .sid-badge,
+:root[data-theme='dark'] .id-strip-level {
+  color: #fff6f0;
+  background: #431919;
+  border-color: #431919;
+}
 :root[data-theme='dark'] .sid-photo {
   background: linear-gradient(var(--white), var(--blush-200));
-}
-:root[data-theme='dark'] .sid-badge {
-  background: var(--white);
 }
 :root[data-theme='dark'] .error-text {
   color: #ffaaa3;
