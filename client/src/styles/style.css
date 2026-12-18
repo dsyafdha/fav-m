@@ -224,8 +224,7 @@ img { display: block; max-width: 100%; }
   padding: 1.25rem 1rem;
   text-align: center;
   color: var(--choco-700);
-  background: var(--blush-100);
-  border-top: 1px solid var(--blush-300);
+  background: transparent;
 }
 .app-footer small {
   color: var(--choco-900);
@@ -1175,6 +1174,10 @@ a:focus-visible {
   .list .task span,
   .history-item,
   .auth-features li { font-size: 1rem; }
+  .list .task .task-check span {
+    font-size: .9rem;
+    line-height: 1.35;
+  }
   .muted,
   small,
   .disclaimer { font-size: .875rem; }
