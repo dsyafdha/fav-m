@@ -14,9 +14,10 @@ export function AppProvider({ children }) {
   const [toasts, setToasts] = useState([]);
   const [isOnline, setIsOnline] = useState(() => navigator.onLine);
 
-  // Periksa sesi tersimpan sebelum menampilkan halaman.
-  const [booting, setBooting] = useState(() => Boolean(api.getToken()));
+  // Tampilkan splash singkat saat aplikasi memeriksa sesi.
+  const [booting, setBooting] = useState(true);
   const toastCounter = useRef(0);
+  const bootStartedAt = useRef(Date.now());
 
   const showToast = useCallback((message) => {
     const id = ++toastCounter.current;
@@ -67,7 +68,24 @@ export function AppProvider({ children }) {
   }, [loadTasks, loadMoods, loadStats]);
 
   useEffect(() => {
-    if (!api.getToken()) return;
+    let cancelled = false;
+    let finishTimer;
+    const finishBoot = () => {
+      if (cancelled) return;
+      const remaining = Math.max(0, 450 - (Date.now() - bootStartedAt.current));
+      finishTimer = setTimeout(() => {
+        if (!cancelled) setBooting(false);
+      }, remaining);
+    };
+
+    if (!api.getToken()) {
+      finishBoot();
+      return () => {
+        cancelled = true;
+        clearTimeout(finishTimer);
+      };
+    }
+
     enterApp()
       .catch((err) => {
         if (err.status === 401) {
@@ -77,7 +95,11 @@ export function AppProvider({ children }) {
           showToast(err.message);
         }
       })
-      .finally(() => setBooting(false));
+      .finally(finishBoot);
+    return () => {
+      cancelled = true;
+      clearTimeout(finishTimer);
+    };
   }, [enterApp, showToast]);
 
   const createTask = useCallback(async (text, quadrant) => {
