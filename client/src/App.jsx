@@ -99,7 +99,6 @@ export default function App() {
           <span className="boot-orbit" aria-hidden="true" />
         </div>
         <strong>FAV-M</strong>
-        <span>Memuat mood &amp; fokusmu...</span>
         <div className="loading-dots" aria-hidden="true">
           <span />
           <span />
