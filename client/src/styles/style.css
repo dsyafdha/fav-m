@@ -1280,6 +1280,9 @@ a:focus-visible {
 :root[data-theme='dark'] .sid-line {
   border-color: rgba(67, 25, 25, .55);
 }
+:root[data-theme='dark'] .sid-barcode {
+  color: #431919;
+}
 :root[data-theme='dark'] .mood-chip,
 :root[data-theme='dark'] .mood-result-chip {
   color: #431919;
