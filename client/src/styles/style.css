@@ -1317,7 +1317,7 @@ a:focus-visible {
 
 @media (max-width: 599px) {
   .auth-layout > .app-footer {
-    padding: .65rem 1rem calc(.65rem + env(safe-area-inset-bottom));
+    padding: .65rem 1rem calc(2rem + env(safe-area-inset-bottom));
   }
 }
 
